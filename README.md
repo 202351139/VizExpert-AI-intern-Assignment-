@@ -1,65 +1,39 @@
-# AI-Based Physical Part and CAD Image Comparison
+# VizExpert AI Assignment — Problem Statement 1
 
-## Project Overview
+## Overview
+A computer-vision baseline for comparing a physical mechanical assembly photograph with a CAD reference and its component label mask.
 
-This project focuses on comparing images of physical mechanical assemblies with their corresponding CAD reference images using computer vision and image processing techniques.
+## Dataset files
+The supplied ZIP contains:
+- `BG_00.png` — physical assembly photograph
+- `FG_00.png` — CAD reference rendering
+- `Mask_00_00.bmp` — component label mask
+- `0000.json` — component names and stencil pixel values
+- `BG_00_TestImage.png`, `BG_00_TestImage2.png`, `BG_00_TestImage3.png` — additional test photographs
 
-The objective is to identify which components specified in the CAD model are present or absent in the real-world assembly and to propose an architecture for checking component positions and dimensions.
+The notebook also supports the `testcase 2` folder only after adapting its filenames and mask JSON key.
 
-## Problem Statements
+## Method
+1. Load the physical image, CAD image, mask, and JSON.
+2. Read component labels from the mask's red channel.
+3. Extract each labeled CAD component.
+4. Use SIFT feature descriptors, Lowe's ratio test, and RANSAC to search for geometrically consistent matches in the physical image.
+5. Export a CSV report and annotated image.
 
-### Problem Statement 1: Component Presence and Absence Detection
-- Load the physical assembly image and CAD reference image.
-- Process the CAD component mask.
-- Use the JSON mapping to identify individual components and their corresponding pixel values.
-- Compare CAD components with the real assembly image.
-- Identify and highlight components detected as present or absent.
-- Generate visual comparison results and a component detection report.
+## Run
+1. Open `VizExpert_AI_Assignment.ipynb` in Google Colab.
+2. Upload the assignment ZIP when prompted.
+3. Run the notebook cells from top to bottom.
+4. Download the files from `/content/results/`.
 
-### Problem Statement 2: Component Position and Dimension Verification
-- Design a high-level architecture to compare physical component positions with CAD reference positions.
-- Evaluate dimensional differences between the physical assembly and CAD model.
-- Define a method for checking deviations against specified tolerances.
+## Outputs
+- `component_detection_report.csv`
+- `comparison_output.png`
+- `component_mask_visualization.png`
+- Additional test-image CSV reports
 
-## Dataset
+## Important limitations
+This is a baseline and not a production-grade inspection system. A failed feature match does not prove that a component is absent. Small, smooth, repeated, occluded, or differently viewed parts may not provide enough SIFT features. Review uncertain results visually. Exact position and dimension verification needs reliable image registration and physical calibration.
 
-The provided dataset contains:
-
-- Physical assembly images.
-- CAD reference images.
-- Component segmentation masks.
-- JSON files mapping component names to pixel values.
-- Additional test images for evaluation.
-
-## Technologies Used
-
-- Python
-- OpenCV
-- NumPy
-- Matplotlib
-- Pandas
-- Scikit-image
-- Google Colab
-- GitHub
-
-## Project Workflow
-
-1. Dataset loading and preprocessing.
-2. CAD mask analysis.
-3. Individual component extraction.
-4. Component matching and detection.
-5. Present/absent classification.
-6. Result visualization and report generation.
-7. Architecture design for position and dimension verification.
-
-## Expected Deliverables
-
-- Python source code and Google Colab notebook.
-- Component detection results.
-- Highlighted comparison images.
-- Component detection CSV report.
-- System architecture diagram.
-
-## Note
-
-Detection results depend on image quality, camera viewpoint, lighting, and component visibility. Position and dimensional verification may require camera calibration and a known physical scale.
+## Requirements
+See `requirements.txt`.
